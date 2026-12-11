@@ -1,0 +1,19 @@
+/* Panel · Métricas */
+.mbars { margin: 0; display: grid; gap: 10px; }
+.mbars > div { display: grid; grid-template-columns: 110px 1fr 44px; gap: 10px; align-items: center; font-size: .875rem; }
+.mbars b { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+.mdata { margin-top: 12px; font-size: .875rem; }
+.mdata summary { cursor: pointer; font-weight: 700; color: var(--navy); min-height: 32px; }
+.funnel { list-style: none; display: grid; gap: 8px; }
+.funnel li { width: var(--w); min-width: 220px; background: var(--mist); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; }
+.funnel li:last-child { background: var(--navy); color: #fff; }
+.funnel li:last-child b { color: #fff; }
+.funnel li:last-child small { color: #C9CCEA; }
+.funnel span { font-weight: 700; font-size: .875rem; }
+.funnel b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.funnel small { grid-column: 1 / -1; color: var(--muted); font-size: .75rem; }
+.actlog { list-style: none; display: grid; }
+.actlog li { display: grid; grid-template-columns: 130px 110px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.actlog li:last-child { border-bottom: 0; }
+.actlog time { color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) { .actlog li { grid-template-columns: 1fr; gap: 2px; } }

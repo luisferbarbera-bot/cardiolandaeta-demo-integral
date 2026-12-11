@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Piezas del LAB de ULARION (~/proyectos/lab-3d), portadas a CSS/JS vanilla.
+   Catálogo: Claude Brain/global/design-3d-gallery.md
+     23a TimelineContent  · revelado secuencial con desenfoque      [data-reveal]
+     25  FAQ accordion    · <details name> exclusivo, altura animada .faq-acc
+     66  NumberTicker     · cifra que rueda por dígitos              [data-ticker]
+     73  Sticky services  · tarjetas fijadas que se apilan           .stack
+     80  Color fill card  · relleno radial con cruce de colores      .fill-card
+   Se mantienen los arreglos de accesibilidad del LAB (foco, teclado,
+   movimiento reducido). Ajustes para clínica: duraciones más cortas,
+   sin spotlight de puntero ni grano, sin apilado fijo en móvil.
+   ========================================================================== */
+
+/* ---------- 23a · TimelineContent (revelado secuencial) ----------
+   Sólo se oculta si hay JS (clase .js en <html>), para no esconder contenido. */
+.js [data-reveal] {
+  opacity: 0; filter: blur(10px); transform: translateY(-20px);
+  transition: opacity .6s var(--ease), filter .6s var(--ease), transform .6s var(--ease);
+  transition-delay: calc(var(--i, 0) * .15s);
+}
+.js [data-reveal].is-in { opacity: 1; filter: none; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; filter: none; transform: none; transition: none; }
+}
+
+/* ---------- 25 · FAQ accordion (nativo, sin estado JS) ---------- */
+.faq-acc { interpolate-size: allow-keywords; }
+.faq-acc details { border-bottom: 1px solid var(--line); }
+.faq-acc details::details-content { block-size: 0; overflow: hidden; transition: block-size .35s cubic-bezier(.22,1,.36,1), content-visibility .35s allow-discrete; }
+.faq-acc details[open]::details-content { block-size: auto; }
+.faq-acc summary {
+  list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 56px; padding: 16px 0; cursor: pointer; font-weight: 700; color: var(--ink); font-size: 1.0625rem;
+}
+.faq-acc summary::-webkit-details-marker { display: none; }
+.faq-acc summary:hover { color: var(--navy); }
+.faq-acc summary svg { width: 20px; height: 20px; flex: none; color: var(--red); transition: transform .3s var(--ease); }
+.faq-acc details[open] summary svg { transform: rotate(45deg); }
+.faq-acc .faq-a { padding: 0 32px 20px 0; color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .faq-acc details::details-content { transition: none; } }
+
+/* ---------- 66 · NumberTicker ---------- */
+.ticker { display: inline-flex; overflow: hidden; line-height: 1; vertical-align: bottom; }
+.ticker__col { display: inline-block; height: 1em; overflow: hidden; }
+.ticker__strip { display: flex; flex-direction: column; transition: transform 1.4s cubic-bezier(.16,1,.3,1); }
+.ticker__strip span { height: 1em; display: block; }
+@media (prefers-reduced-motion: reduce) { .ticker__strip { transition: none; } }
+
+/* ---------- 80 · Color fill card ----------
+   El relleno crece desde una esquina (clip-path circle 0% → 142%);
+   en movimiento reducido es un fundido corto, sin elevación. */
+.fill-card {
+  --fill: var(--navy); --fill-fg: #fff; --fill-sub: #DADDF0; --fill-origin: 0% 100%;
+  position: relative; isolation: isolate; overflow: hidden;
+}
+.fill-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fill);
+  clip-path: circle(0% at var(--fill-origin));
+  transition: clip-path .7s cubic-bezier(.22,1,.36,1);
+}
+.fill-card > * { transition: color .35s var(--ease); }
+.fill-card:hover::before, .fill-card:focus-visible::before { clip-path: circle(142% at var(--fill-origin)); }
+.fill-card:hover, .fill-card:focus-visible { border-color: transparent; transform: translateY(-4px); }
+.fill-card:hover strong, .fill-card:focus-visible strong,
+.fill-card:hover > svg, .fill-card:focus-visible > svg { color: var(--fill-fg); }
+.fill-card:hover small, .fill-card:focus-visible small { color: var(--fill-sub); }
+.fill-card:hover .pend, .fill-card:focus-visible .pend { color: #6B4E00; }
+@media (prefers-reduced-motion: reduce) {
+  .fill-card::before { clip-path: none; opacity: 0; transition: opacity .2s linear; }
+  .fill-card:hover::before, .fill-card:focus-visible::before { opacity: 1; }
+  .fill-card:hover, .fill-card:focus-visible { transform: none; }
+}
+
+/* ---------- 73 · Sticky services stack ----------
+   Escritorio/tablet: cada tarjeta se fija y la anterior se atenúa, se reduce a .968 y sube 14px.
+   Móvil (<760px) o movimiento reducido: flujo normal, sin efectos ligados al scroll. */
+.stack { position: relative; display: grid; gap: 24px; }
+.stack__progress { position: sticky; top: 68px; z-index: 5; height: 3px; background: var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+.stack__progress i { display: block; height: 100%; width: 100%; background: var(--red); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.stack__card {
+  --k: 0;
+  position: relative; overflow: hidden; border-radius: var(--radius-l); border: 1px solid var(--line);
+  padding: clamp(28px, 4vw, 48px); min-height: 420px;
+  background: var(--surface, #fff);
+  transform-origin: 50% 0;
+  transform: translateY(calc(var(--k) * -14px)) scale(calc(1 - var(--k) * .032));
+}
+.stack__card::before { /* gradiente de malla por tarjeta (tonos de marca) */
+  content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--mesh); opacity: .9;
+}
+.stack__card::after { /* velo que atenúa la tarjeta cubierta */
+  content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--ink); opacity: calc(var(--k) * .18);
+}
+.stack__card > * { position: relative; }
+.stack__num { position: absolute; right: clamp(16px, 3vw, 40px); top: clamp(4px, 1vw, 16px); font-size: clamp(6rem, 14vw, 11rem); font-weight: 800; line-height: 1; letter-spacing: -.05em; color: var(--ink); opacity: .07; transform: translateY(calc(var(--k) * 24px)); }
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .stack__card { position: sticky; top: calc(96px + var(--n, 0) * 14px); }
+}
+@media (max-width: 760px), (prefers-reduced-motion: reduce) {
+  .stack__progress { display: none; }
+  .stack__card { transform: none; min-height: 0; }
+  .stack__card::after { display: none; }
+}

@@ -1,0 +1,21 @@
+/* Portal de teleconsulta */
+.tele-steps { list-style: none; display: grid; gap: 12px; margin-top: 22px; }
+.tele-step { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: grid; grid-template-columns: 40px 1fr; gap: 14px; box-shadow: var(--shadow-s); }
+.tele-step__n { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--mist); color: var(--navy); font-weight: 800; }
+.tele-step.is-done .tele-step__n { background: var(--ok-bg); color: var(--ok); }
+.tele-step h2 { font-size: 1.0625rem; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.tele-step__body { display: grid; gap: 10px; min-width: 0; }
+.tele-step p { color: var(--text); font-size: .9375rem; }
+.tele-checks { display: grid; gap: 8px; }
+.pay-methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.pay-methods .choice { padding: 12px; }
+.room { background: var(--ink); color: #E8E9F6; border-radius: 22px; padding: 18px; display: grid; gap: 14px; margin-top: 22px; }
+.room__stage { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; background: radial-gradient(circle at 50% 40%, #2B2766, #141239 70%); display: grid; place-items: center; text-align: center; overflow: hidden; }
+.room__stage p { color: #C9CCEA; max-width: 40ch; }
+.room__self { position: absolute; right: 12px; bottom: 12px; width: 26%; aspect-ratio: 4 / 3; border-radius: 10px; background: #2F2A6E; display: grid; place-items: center; font-size: .75rem; color: #C9CCEA; border: 1px solid rgba(255,255,255,.15); }
+.room__bar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.room__bar .btn { --bg: rgba(255,255,255,.1); border-color: transparent; }
+.room__bar .btn--red { --bg: var(--red); }
+.pulse { width: 14px; height: 14px; border-radius: 50%; background: #FF9AA4; margin: 0 auto 10px; animation: pulse 1.6s var(--ease) infinite; }
+@keyframes pulse { 50% { transform: scale(1.6); opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }

@@ -1,0 +1,22 @@
+/* Preconsulta (autoencuesta móvil) */
+.pre-notes { display: grid; gap: 8px; margin-top: 18px; }
+.pre-access { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; align-items: start; }
+@media (max-width: 720px) { .pre-access { grid-template-columns: 1fr; } }
+.qr-card { display: grid; gap: 10px; justify-items: center; text-align: center; }
+.qr-card .qr { width: 168px; height: 168px; border-radius: 12px; border: 1px solid var(--line); }
+.qr-card p { font-size: .875rem; color: var(--muted); }
+.pre-shortcuts { list-style: none; display: grid; gap: 6px; }
+.pre-shortcuts a { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--paper); text-decoration: none; color: var(--ink); font-weight: 600; font-size: .9375rem; }
+.pre-shortcuts a:hover { background: var(--mist); }
+.pre-appt { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: var(--paper); border-radius: 14px; padding: 12px 14px; }
+.pre-appt strong { color: var(--ink); }
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.checks .check { border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; background: #fff; }
+.checks .check:has(input:checked) { border-color: var(--navy); background: #F4F3FB; }
+.radios { display: flex; gap: 10px; flex-wrap: wrap; }
+.radios .check { border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; background: #fff; }
+.radios .check:has(input:checked) { border-color: var(--navy); background: #F4F3FB; }
+fieldset.field { border: 0; padding: 0; margin: 0; }
+fieldset.field legend { font-weight: 700; color: var(--ink); font-size: .9375rem; margin-bottom: 6px; padding: 0; }
+.saved { font-size: .8125rem; color: var(--ok); font-weight: 700; }
+.pre-summary dd { font-weight: 600; }

@@ -1,0 +1,28 @@
+/* Página «Qué incluye este plan» (presentador) */
+.plans__hero { background: var(--ink); color: #DADDF0; padding: clamp(36px, 6vw, 72px) 0; }
+.plans__hero h1 { color: #fff; font-size: clamp(1.9rem, 4vw, 2.8rem); margin-top: 8px; }
+.plans__concept { font-size: 1.1875rem; font-weight: 700; color: #fff; margin-top: 10px; }
+.plans__tagline { margin-top: 6px; max-width: 60ch; }
+.plans__price { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+.plans__price div { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 12px 18px; min-width: 150px; }
+.plans__price dt { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #A9ADD3; }
+.plans__price dd { margin: 4px 0 0; font-size: 1.375rem; font-weight: 800; color: #fff; }
+.plans__body { display: grid; gap: 18px; padding: 28px 0 120px; }
+.inc { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px 20px; }
+.inc li { display: flex; gap: 10px; align-items: flex-start; }
+.inc .ico { color: var(--ok); margin-top: 3px; }
+.plan-views { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.plan-view { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: .9375rem; background: #fff; transition: border-color .15s var(--ease), background-color .15s var(--ease); }
+.plan-view:hover { border-color: var(--navy); background: #F4F3FB; }
+.plan-view .ico { color: var(--navy); }
+.plan-view span { flex: 1; }
+.plan-view__go { color: var(--muted) !important; width: 16px; height: 16px; }
+.matrix th[scope="row"] { text-transform: none; letter-spacing: 0; font-size: .9375rem; color: var(--ink); background: #fff; font-weight: 700; white-space: normal; }
+.matrix td { text-align: center; font-size: .875rem; }
+.matrix thead th { text-align: center; }
+.matrix thead th:first-child { text-align: left; }
+.matrix .is-current { background: #F1F0FA; }
+.matrix thead .is-current { background: var(--navy); color: #fff; }
+.matrix .no { color: #9AA0BC; }
+.matrix .yes { color: var(--ok); margin-inline: auto; }
+.rec { display: inline-block; margin-left: 4px; font-size: .62rem; font-weight: 800; letter-spacing: .04em; background: var(--red); color: #fff; border-radius: 999px; padding: 1px 7px; vertical-align: middle; }

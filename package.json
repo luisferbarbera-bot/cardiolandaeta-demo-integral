@@ -1,0 +1,14 @@
+{
+  "name": "cardiolandaeta-demo-integral",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Demo comercial privada · Plan Integral · Cardiolandaeta (ULARION). Datos ficticios.",
+  "scripts": {
+    "start": "python3 -m http.server 8080 --directory site",
+    "test": "bash tests/run.sh"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  },
+  "license": "UNLICENSED"
+}
